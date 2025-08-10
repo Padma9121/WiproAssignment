@@ -1,0 +1,38 @@
+package com.example.app.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.example.app.entities.QuizEntity;
+import com.example.app.repo.QuizRepo;
+
+@Service
+public class QuizServiceImpl implements QuizService {
+
+    @Autowired
+    private QuizRepo quizRepo;
+
+    @Override
+    public QuizEntity addQuestion(QuizEntity question) {
+        return quizRepo.save(question);
+    }
+
+    @Override
+    public List<QuizEntity> getAllQuestions() {
+        return quizRepo.findAll();
+    }
+
+    @Override
+    public QuizEntity getQuestionById(Long id) {
+        Optional<QuizEntity> question = quizRepo.findById(id);
+        return question.orElse(null);
+    }
+
+    @Override
+    public void deleteQuestion(Long id) {
+        quizRepo.deleteById(id);
+    }
+}
